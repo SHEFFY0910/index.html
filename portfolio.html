@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HNB Apparel - Fashion Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #121212;
+            background-color: #F9F6F2;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        a {
+            text-decoration: none;
+            color: #B76E79; /* Rose Gold */
+        }
+        a:hover {
+            color: #D9BFA9; /* Nude Beige */
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.8); /* Midnight Black semi-transparent */
+            z-index: 1000;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #F9F6F2;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: #F9F6F2;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        nav ul li a:hover {
+            color: #B76E79;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background-image: url('https://source.unsplash.com/random/1920x1080/?fashion'); /* Placeholder hero image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #F9F6F2;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        #hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        #hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        .cta-buttons a {
+            margin: 0 15px;
+            padding: 15px 30px;
+            border: 2px solid #B76E79;
+            color: #F9F6F2;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .cta-buttons a:hover {
+            background-color: #B76E79;
+            color: #121212;
+        }
+
+        /* About Section */
+        #about {
+            background-color: #D9BFA9; /* Nude Beige */
+        }
+        #about h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        .about-categories {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .category {
+            width: 30%;
+            margin-bottom: 40px;
+            min-width: 250px;
+        }
+        .category img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        .category h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Projects Section */
+        #projects h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        .project {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        .project img {
+            width: 50%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .project-content {
+            width: 50%;
+            padding: 40px;
+            text-align: left;
+        }
+        .project-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .project:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        @media (max-width: 768px) {
+            .project img, .project-content {
+                width: 100%;
+            }
+        }
+
+        /* Blog Section */
+        #blog {
+            background-color: #121212; /* Midnight Black */
+            color: #F9F6F2;
+        }
+        #blog h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        .blog-posts {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .blog-post {
+            width: 30%;
+            margin-bottom: 40px;
+            min-width: 250px;
+            background-color: #F9F6F2;
+            color: #121212;
+            padding: 20px;
+        }
+        .blog-post img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        .blog-post h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        #contact h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #D9BFA9;
+            background-color: #F9F6F2;
+            color: #121212;
+        }
+        button {
+            padding: 15px 30px;
+            background-color: #B76E79;
+            color: #F9F6F2;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #D9BFA9;
+            color: #121212;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #121212;
+            color: #F9F6F2;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">HNB Apparel</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <h1>Welcome to HNB Apparel</h1>
+        <p>Sleek, Modern Fashion Redefined</p>
+        <div class="cta-buttons">
+            <a href="#projects">View Projects</a>
+            <a href="#contact">Get in Touch</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-categories">
+                <div class="category">
+                    <img src="https://source.unsplash.com/random/400x300/?fashion-design" alt="Fashion Design">
+                    <h3>Fashion Design</h3>
+                    <p>Creating timeless pieces that blend elegance and innovation.</p>
+                </div>
+                <div class="category">
+                    <img src="https://source.unsplash.com/random/400x300/?styling" alt="Styling">
+                    <h3>Styling</h3>
+                    <p>Curating looks that tell a story and empower individuals.</p>
+                </div>
+                <div class="category">
+                    <img src="https://source.unsplash.com/random/400x300/?modeling" alt="Modeling">
+                    <h3>Modeling</h3>
+                    <p>Bringing designs to life on the runway and in campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects & Storytelling Resume</h2>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/800x400/?fashion-collection" alt="Project 1">
+                <div class="project-content">
+                    <h3>Spring Collection 2024</h3>
+                    <p>A journey through minimalist designs inspired by urban elegance. This project started as a sketch in a coffee shop and evolved into a full line showcased at Fashion Week.</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/800x400/?fashion-runway" alt="Project 2">
+                <div class="project-content">
+                    <h3>Runway Debut</h3>
+                    <p>From concept to catwalk: How I styled models for a breakthrough show, blending beige tones with rose gold accents for a luxurious feel.</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://source.unsplash.com/random/800x400/?fashion-photoshoot" alt="Project 3">
+                <div class="project-content">
+                    <h3>Editorial Photoshoot</h3>
+                    <p>Capturing the essence of modern femininity through image-focused storytelling, using our signature color palette.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <div class="container">
+            <h2>Blog</h2>
+            <div class="blog-posts">
+                <div class="blog-post">
+                    <img src="https://source.unsplash.com/random/400x200/?fashion-trends" alt="Blog 1">
+                    <h3>Top Trends for Fall 2025</h3>
+                    <p>Exploring how nude beige and rose gold are dominating the season.</p>
+                </div>
+                <div class="blog-post">
+                    <img src="https://source.unsplash.com/random/400x200/?sustainable-fashion" alt="Blog 2">
+                    <h3>Sustainable Fashion Tips</h3>
+                    <p>Building a wardrobe that's eco-friendly and stylish.</p>
+                </div>
+                <div class="blog-post">
+                    <img src="https://source.unsplash.com/random/400x200/?styling-advice" alt="Blog 3">
+                    <h3>Styling for Confidence</h3>
+                    <p>How the right outfit can transform your day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 HNB Apparel. All rights reserved.</p>
+    </footer>
+</body>
+</html>
